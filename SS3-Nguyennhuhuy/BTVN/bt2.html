@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let luotTraSach = prompt("Hom nay co bao nhieu luot tra sach");
+        if(isNaN(luotTraSach)||luotTraSach<=0){
+            alert("Nhap so nguyen duong");
+        }else{
+           let thongKe = ("danh sách sách trả trong ngày và phát hiện các trường hợp quá hạn.")
+           let soLuotMuon = 0;
+
+           for(let thuTu=1;thuTu<=luotTraSach;thuTu++){
+            let tenNguoiTra = prompt("Ten ng tra la:")
+            let tenSach =prompt("Ten sach la");
+
+
+            let soNgayMuon;
+            while(true){
+                soNgayMuon= +prompt("So ngay muon la")
+                if(soNgayMuon>=0){
+                    break;
+                }
+                alert("Loi!, Nhap lai");
+            }
+            
+           
+
+           if(soNgayMuon<=14){
+                alert("Tra dung han");
+            }else if(soNgayMuon>=15 &&soNgayMuon<=21){
+                alert("Trả muộn nhẹ" + "Phạt nhắc nhở");
+                soLuotMuon++;
+            }else{
+                alert("Quá hạn nghiêm trọng" + "Cần ghi biên bản phạt");
+                soLuotMuon++;
+            }
+           
+        }
+        console.log("Tong so luot tra sach la:"+luotTraSach);
+        console.log("So luot tra muon la:"+soLuotMuon)
+    }
+    </script>
+    
+</body>
+</html>

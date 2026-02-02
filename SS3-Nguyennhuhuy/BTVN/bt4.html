@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let tongKiemKe = 0;
+        let soSachMat = 0;
+        let soSachHet = 0;
+        let soTonNhieu = 0;
+        let soTonBinhThuong = 0;
+
+        while (true) {
+            let tiepTuc = prompt("Tiếp tục kiểm kê sách tiếp theo? (có/không):").trim().toLowerCase();
+
+            if (tiepTuc === "không") {
+                break;
+            }
+
+            if (tiepTuc === "có") {
+                let maSach = prompt("Nhập mã sách:");
+                if (!maSach) {
+                    alert("Mã sách không được để trống!");
+                    continue;
+                }
+
+                let tenSach = prompt("Nhập tên sách:");
+                let soLuong = parseInt(prompt("Nhập số lượng thực tế:"));
+                let tinhTrang = prompt("Nhập tình trạng (1-Bình thường, 2-Mất):");
+
+                if (isNaN(soLuong) || soLuong < 0) {
+                    alert("Số lượng không hợp lệ!");
+                    continue;
+                }
+
+                tongKiemKe++;
+
+                if (tinhTrang === "2") {
+                    alert("Ghi nhận: Sách mất");
+                    soSachMat++;
+                } 
+                else if (tinhTrang === "1" && soLuong === 0) {
+                    alert("Ghi nhận: Sách hết (vẫn còn trong hệ thống)");
+                    soSachHet++;
+                } 
+                else if (tinhTrang === "1" && soLuong >= 10) {
+                    alert("Ghi nhận: Sách tồn kho nhiều");
+                    soTonNhieu++;
+                } 
+                else if (tinhTrang === "1" && soLuong >= 1 && soLuong <= 9) {
+                    alert("Ghi nhận: Sách tồn kho bình thường");
+                    soTonBinhThuong++;
+                } 
+                else {
+                    alert("Tình trạng không hợp lệ, vui lòng kiểm tra lại!");
+                    tongKiemKe--; 
+                }
+            } else {
+                alert("Vui lòng chỉ nhập 'có' hoặc 'không'!");
+            }
+        }
+
+        console.log("=== BÁO CÁO KIỂM KÊ ===");
+        console.log("Tổng số sách đã kiểm kê: " + tongKiemKe );
+        console.log("Số sách mất: " + soSachMat + " cuốn");
+        console.log("Số sách hết hàng: " + soSachHet + " cuốn");
+        console.log("Số sách tồn nhiều: " + soTonNhieu + " cuốn");
+        console.log("Số sách tồn bình thường: " + soTonBinhThuong + " cuốn");
+
+        alert("Báo cáo kiểm kê:\n- Tổng: " + tongKiemKe + "\n- Mất: " + soSachMat + "\n- Hết hàng: " + soSachHet);
+    </script>
+</body>
+</html>

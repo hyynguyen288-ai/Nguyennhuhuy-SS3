@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let thanhCong = 0;
+        let khongThanhCong = 0;
+
+        while (true) {
+            let tiepTuc = prompt("Có yêu cầu gia hạn mới không? (có/không):").trim().toLowerCase();
+
+            if (tiepTuc === "không") {
+                break;
+            }
+
+            if (tiepTuc === "có") {
+                let tenDocGia = prompt("Tên bạn đọc:");
+                let tenSach = prompt("Tên sách:");
+                let ngayMuonHT = parseInt(prompt("Số ngày đã mượn hiện tại:"));
+                let ngayGiaHan = parseInt(prompt("Số ngày muốn gia hạn thêm:"));
+
+                if (isNaN(ngayMuonHT) || ngayMuonHT < 1 || isNaN(ngayGiaHan) || ngayGiaHan < 1) {
+                    alert("Dữ liệu không hợp lệ!");
+                    continue;
+                }
+
+                let tongThoiGian = ngayMuonHT + ngayGiaHan;
+
+                if (tongThoiGian > 60) {
+                    alert("Không được gia hạn: Tổng thời gian vượt quá 60 ngày tối đa");
+                    khongThanhCong++;
+                } 
+                else if (ngayMuonHT > 45) {
+                    alert("Không được gia hạn: Đã mượn quá lâu (>45 ngày)");
+                    khongThanhCong++;
+                } 
+                else {
+                    alert("Gia hạn thành công!");
+                    thanhCong++;
+                }
+            } else {
+                alert("Vui lòng chỉ nhập 'có' hoặc 'không'!");
+            }
+        }
+
+        console.log("Số lần gia hạn thành công: " + thanhCong);
+        console.log("Số lần gia hạn không thành công: " + khongThanhCong)
+    </script>
+    
+</body>
+</html>

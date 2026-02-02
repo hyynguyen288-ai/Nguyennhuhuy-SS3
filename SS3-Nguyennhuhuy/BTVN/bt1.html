@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let luotMuon = prompt("Hôm nay có bao nhiêu lượt mượn sách?");
+        if(isNaN(luotMuon)|| luotMuon<=0){
+            alert("Nhap so duong");
+        }else{
+            let thongKe="--- DANH SÁCH MƯỢN SÁCH 1 ngay ---\n";
+            let tongSoLuot = 0;
+
+            for( let thuTu=1; thuTu<=luotMuon;thuTu++){
+            let tenNguoi = prompt("Ten ng muon la:");
+            let tenSach = prompt("Ten sach la");
+            let soNgayMuon = prompt("So ngay muon la(1-30ngay)");
+
+            let trangThai=""
+            if(soNgayMuon>14){
+                trangThai="Cảnh báo: Thời gian mượn vượt quy định (tối đa 14 ngày)";
+                alert(trangThai)
+
+            }else{
+                trangThai= "Mượn thành công";
+                alert(trangThai)
+            }
+
+            thongKe += thuTu + "."+ tenNguoi+ "-" +tenSach + ":" +soNgayMuon+"-"+trangThai+"\n";
+            tongSoLuot++;
+        }
+        console.log(thongKe);
+        console.log("Hom nay co so luot muon la"+tongSoLuot);
+        alert(thongKe + "\nTổng số lượt mượn: " + tongSoLuot);
+        }
+        
+        
+
+
+        console.log("")
+    </script>
+    
+</body>
+</html>

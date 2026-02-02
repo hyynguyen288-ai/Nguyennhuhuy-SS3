@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let matKhau = "admin123"
+        let toiDa = 3
+        let soLanThu = 0;
+        let dangNhap= false;
+
+
+        do{
+            let nhapMK = prompt("Nhap mk");
+            soLanThu++;
+
+            if(nhapMK === matKhau){
+                alert("Dang nhap thanh cong");
+                dangNhap=true;
+                break;
+            }else{
+                if(soLanThu<toiDa){
+                    alert("Sai mk, con"+soLanThu+"lan");
+                }else{
+                    alert("He thong bi khoa");
+                }
+            }
+        }while(soLanThu<toiDa);
+
+        if(dangNhap){
+            while(true){
+                let luaChon = prompt("CHon chuc nang:1. Nhap lo sach/2. So do /3. Thoat");
+
+                if(luaChon ==="1"){
+                    let soLuong = +prompt("Nhap so luong sach ");
+                    let tongTien = 0;
+
+                    for(let i=1; i<= soLuong; i++){
+                        let gia = +prompt("Gia cuon thu"+ i)
+
+                        if (isNaN(gia)|| gia <= 0){
+                            alert("Eror!");
+                            continue;
+                        }
+                        tongTien += gia;
+                    }
+                    alert("Tổng tiền: " + tongTien);
+                }
+                if(luaChon==="2"){
+                    let soDo = "";
+
+                    for(let khu=1; khu<=3 ;khu++){
+                        for(let ke=1;ke<=5;ke++){
+
+                            if(khu===2 && ke===3){
+                                soDo +="khu" +khu+ "- ke" +ke +"(Dang sua)\n";
+                                continue;
+                            }
+                            soDo +="khu" +khu+ "- ke" +ke +"\n"
+                        }
+                    }
+                    alert(soDo);
+                }
+                else if(luaChon==="3"){
+                    alert("bye,see you later");
+                    break;
+                }
+            }
+
+        }
+
+
+    </script>
+    
+</body>
+</html>
